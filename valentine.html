@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For My Prity ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+  margin:0;
+  height:100vh;
+  background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Poppins',sans-serif;
+  overflow:hidden;
+}
+
+.card{
+  background:rgba(255,255,255,0.25);
+  backdrop-filter:blur(15px);
+  border-radius:25px;
+  padding:30px;
+  width:90%;
+  max-width:380px;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(0,0,0,0.25);
+  animation:pop 1s ease;
+}
+
+@keyframes pop{
+  from{transform:scale(0.7);opacity:0;}
+  to{transform:scale(1);opacity:1;}
+}
+
+img{
+  width:150px;
+  height:150px;
+  border-radius:50%;
+  border:4px solid white;
+  box-shadow:0 0 20px pink;
+  margin-bottom:15px;
+}
+
+h1{
+  margin:5px 0;
+  font-size:30px;
+}
+
+p{
+  font-size:16px;
+  line-height:1.6;
+}
+
+.btns{
+  margin-top:15px;
+  position:relative;
+  height:60px;
+}
+
+button{
+  padding:10px 22px;
+  font-size:16px;
+  border:none;
+  border-radius:25px;
+  cursor:pointer;
+  font-family:'Poppins';
+}
+
+#yes{
+  background:#ff477e;
+  color:white;
+}
+
+#no{
+  background:white;
+  color:#ff477e;
+  position:absolute;
+}
+
+#play{
+  background:#ff9a9e;
+  color:white;
+  margin-bottom:10px;
+}
+
+#msg{
+  display:none;
+  margin-top:15px;
+  font-size:16px;
+  animation:fade 1.5s;
+}
+
+@keyframes fade{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+.heart{
+  position:fixed;
+  color:#ff477e;
+  font-size:22px;
+  animation:float 4s linear;
+}
+
+@keyframes float{
+  from{bottom:-10%;}
+  to{bottom:110%;opacity:0;}
+}
+
+#ring{
+  display:none;
+  font-size:50px;
+  animation:zoom 1.5s infinite;
+}
+
+@keyframes zoom{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.3);}
+  100%{transform:scale(1);}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Music -->
+<audio id="song">
+  <source src="https://pagalsong.in/uploads/systemuploads/mp3/Mere%20Mehboob%20Qayamat%20Hogi/Itna%20Na%20Mujhse%20Tu%20Pyar%20Badha.mp3">
+</audio>
+
+<div class="card">
+
+<img src="couple.jpg" alt="Our Love">
+
+<h1>Hey Prity ❤️</h1>
+
+<button id="play">▶️ Play Our Song</button>
+
+<p>
+From your Babuda 😘<br>
+Digha & U all I want 💍❤️<br><br>
+Will you be my Valentine? 💘
+</p>
+
+<div class="btns">
+<button id="yes">Yes 💖</button>
+<button id="no">No 😏</button>
+</div>
+
+<div id="msg">
+
+<div id="ring">💍</div><br>
+
+💞 You said YES 😭❤️<br><br>
+
+I LOVE BEING YOURS 💕<br><br>
+
+Forever yours,<br>
+Milan (Babuda) 💖
+
+</div>
+
+</div>
+
+<script>
+
+const noBtn=document.getElementById("no");
+const yesBtn=document.getElementById("yes");
+const msg=document.getElementById("msg");
+const ring=document.getElementById("ring");
+const song=document.getElementById("song");
+const play=document.getElementById("play");
+
+// Play music
+play.addEventListener("click",()=>{
+  song.play();
+  play.innerText="🎵 Playing...";
+});
+
+// No button moves
+function move(){
+  let x=Math.random()*200;
+  let y=Math.random()*40;
+
+  noBtn.style.left=x+"px";
+  noBtn.style.top=y+"px";
+}
+
+noBtn.addEventListener("mouseover",move);
+noBtn.addEventListener("touchstart",move);
+
+// Yes button
+yesBtn.addEventListener("click",()=>{
+  msg.style.display="block";
+  ring.style.display="block";
+  hearts();
+});
+
+// Hearts
+function hearts(){
+  setInterval(()=>{
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️";
+
+    h.style.left=Math.random()*100+"vw";
+    document.body.appendChild(h);
+
+    setTimeout(()=>h.remove(),4000);
+  },250);
+}
+
+</script>
+
+</body>
+</html>
